@@ -102,14 +102,16 @@ public final class AbilityManager {
 
 	// ---- core ------------------------------------------------------------------------------------
 	private static Result activate(ServerLevel level, ServerPlayer player, DiscAbility ability, Vec3 where, Entity target) {
-		long[] readyAt = COOLDOWNS.computeIfAbsent(player.getUUID(), k -> new long[DiscAbility.values().length]);
-		long ready = readyAt[ability.ordinal()];
-		if (tick < ready) {
-			long secondsLeft = (ready - tick + 19) / 20;
-			notifyPlayer(player, ability.displayName + " cooldown: " + secondsLeft + "s");
-			return Result.ON_COOLDOWN;
+		if (AbilityConfig.cooldownsEnabled) { // cooldown master switch (/discabilities cooldown true|false)
+			long[] readyAt = COOLDOWNS.computeIfAbsent(player.getUUID(), k -> new long[DiscAbility.values().length]);
+			long ready = readyAt[ability.ordinal()];
+			if (tick < ready) {
+				long secondsLeft = (ready - tick + 19) / 20;
+				notifyPlayer(player, ability.displayName + " cooldown: " + secondsLeft + "s");
+				return Result.ON_COOLDOWN;
+			}
+			readyAt[ability.ordinal()] = tick + ability.cooldownTicks();
 		}
-		readyAt[ability.ordinal()] = tick + ability.cooldownTicks();
 
 		switch (ability) {
 			case THUNDERSTORM -> thunderstorm(level, player, where);

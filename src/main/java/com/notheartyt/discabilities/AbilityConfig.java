@@ -13,6 +13,9 @@ import java.util.Properties;
 public final class AbilityConfig {
 	private AbilityConfig() {}
 
+	/** master switch: false = abilities have no cooldown at all */
+	public static boolean cooldownsEnabled = true;
+
 	/** seconds, indexed by DiscAbility ordinal */
 	public static int[] cooldownSeconds = {30, 45, 60, 45, 35};
 
@@ -43,6 +46,7 @@ public final class AbilityConfig {
 				DiscAbilitiesMod.LOG.warn("Could not read config, using defaults", e);
 			}
 		}
+		cooldownsEnabled = Boolean.parseBoolean(p.getProperty("cooldowns_enabled", String.valueOf(cooldownsEnabled)).trim());
 		for (DiscAbility a : DiscAbility.values()) {
 			cooldownSeconds[a.ordinal()] = Math.max(0, getInt(p, "cooldown_seconds." + a.name().toLowerCase(), cooldownSeconds[a.ordinal()]));
 		}
@@ -59,8 +63,13 @@ public final class AbilityConfig {
 		windRadius = getDouble(p, "wind.radius", windRadius);
 		windKnockback = getDouble(p, "wind.knockback", windKnockback);
 
-		// write back so every option is visible/editable
+		save(); // write back so every option is visible/editable
+	}
+
+	public static void save() {
+		Path path = FabricLoader.getInstance().getConfigDir().resolve("throwing_discs_abilities.properties");
 		Properties out = new Properties();
+		out.setProperty("cooldowns_enabled", String.valueOf(cooldownsEnabled));
 		for (DiscAbility a : DiscAbility.values()) {
 			out.setProperty("cooldown_seconds." + a.name().toLowerCase(), String.valueOf(cooldownSeconds[a.ordinal()]));
 		}
