@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.notheartyt.discabilities.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ThrownDiscMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

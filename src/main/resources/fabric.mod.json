@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "throwing_discs_abilities",
+  "version": "${version}",
+  "name": "Throwing Discs: Abilities",
+  "description": "Adds five custom abilities and new textures to the existing Throwing Discs (copper, iron, gold, diamond, netherite). Original throw, ricochet and return mechanics are untouched.",
+  "authors": ["NotHeartYT"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.notheartyt.discabilities.DiscAbilitiesMod"]
+  },
+  "mixins": ["throwing_discs_abilities.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.1 <26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "throwing_discs": "*"
+  }
+}
