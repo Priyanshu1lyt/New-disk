@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
@@ -123,8 +124,40 @@ public final class AbilityManager {
 		return Result.ACTIVATED;
 	}
 
+	// ---- action-bar message (looked up by reflection: the method name differs between MC versions) ----
+	private static boolean noticeResolved = false;
+	private static Method noticeMethod = null;
+	private static boolean noticeHasBool = false;
+
 	private static void notifyPlayer(ServerPlayer player, String text) {
-		player.displayClientMessage(Component.literal(text), true);
+		try {
+			if (!noticeResolved) {
+				noticeResolved = true;
+				for (String name : new String[] {"sendOverlayMessage", "displayClientMessage", "sendSystemMessage"}) {
+					for (Method m : ServerPlayer.class.getMethods()) {
+						if (!m.getName().equals(name)) continue;
+						Class<?>[] pt = m.getParameterTypes();
+						if (pt.length == 1 && pt[0].isAssignableFrom(Component.class)) {
+							noticeMethod = m;
+							noticeHasBool = false;
+							break;
+						}
+						if (pt.length == 2 && pt[0].isAssignableFrom(Component.class) && pt[1] == boolean.class) {
+							noticeMethod = m;
+							noticeHasBool = true;
+							break;
+						}
+					}
+					if (noticeMethod != null) break;
+				}
+			}
+			if (noticeMethod == null) return;
+			Component c = Component.literal(text);
+			if (noticeHasBool) noticeMethod.invoke(player, c, true);
+			else noticeMethod.invoke(player, c);
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			noticeMethod = null; // give up quietly, the message is only a nice-to-have
+		}
 	}
 
 	// ---- 1. THUNDERSTORM ---------------------------------------------------------------------
