@@ -11,8 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Addon for the Throwing Discs mod. It does NOT replace any original class; it only
- * listens to hits through {@link com.notheartyt.discabilities.mixin.ThrownDiscMixin}.
+ * Standalone mod: five throwable discs (copper, iron, gold, diamond, netherite), each with its own
+ * ability. Throwing, ricochet and return are implemented in {@link ThrownDisc}.
  */
 public class DiscAbilitiesMod implements ModInitializer {
 	public static final String MOD_ID = "throwing_discs_abilities";
@@ -20,6 +20,7 @@ public class DiscAbilitiesMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModItems.init();
 		AbilityConfig.load();
 		ServerTickEvents.END_SERVER_TICK.register(server -> AbilityManager.tick());
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
