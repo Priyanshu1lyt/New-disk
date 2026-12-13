@@ -1,0 +1,8 @@
+{
+  "item.throwing_discs_abilities.copper_throwing_disc": "Thunder Disc",
+  "item.throwing_discs_abilities.iron_throwing_disc": "Ultimate Effect Disc",
+  "item.throwing_discs_abilities.gold_throwing_disc": "Obsidian Cage Disc",
+  "item.throwing_discs_abilities.diamond_throwing_disc": "Divine Healing Disc",
+  "item.throwing_discs_abilities.netherite_throwing_disc": "Wind Blast Disc",
+  "entity.throwing_discs_abilities.thrown_disc": "Thrown Disc"
+}
