@@ -1,11 +1,11 @@
-# Throwing Discs: Abilities (Fabric, Minecraft 26.1.2)
+# Throwing Discs: Abilities (Fabric, Minecraft 1.21.11)
 
 Addon that gives the five **existing** Throwing Discs a custom ability and new textures.
 It does not copy, replace or rewrite any original class: throw, spin, ricochet, return and hover
 come 100% from the original mod. This mod only hooks `ThrownDisc.hitEntity(...)` and
 `ThrownDisc.onBlockContact(...)` through a Mixin (target by name, so the original jar is not needed to compile).
 
-Requires: Minecraft 26.1.2, Java 25, Fabric Loader >= 0.20.1, Fabric API, and the original **Throwing Discs** jar.
+Requires: Minecraft 1.21.11, Java 21, Fabric Loader >= 0.18.4, Fabric API, and the original **Throwing Discs** jar.
 
 ## Disc -> ability (cooldowns are configurable)
 
@@ -23,7 +23,7 @@ Config file: `config/throwing_discs_abilities.properties` (created on first star
 ## Build
 
 GitHub Actions (`.github/workflows/build.yml`) builds the jar: Actions tab > latest run > artifact `throwing-discs-abilities`.
-Locally: `gradle build` (JDK 25, Gradle 9.x). The jar is `build/libs/throwing-discs-abilities-1.0.0.jar`.
+Locally: `gradle build` (JDK 21, Gradle 9.x). The jar is `build/libs/throwing-discs-abilities-1.0.0.jar`.
 The textures live in `texture-data/*.png.b64` (base64) and are decoded into the jar at build time.
 
 ## Install
