@@ -14,6 +14,12 @@ repositories {
 	mavenCentral()
 }
 
+loom {
+	// Fabric API's access wideners are in the intermediary namespace; with Mojang mappings Loom
+	// fails reading them ("Expected official namespace"). This mod does not need them.
+	enableTransitiveAccessWideners = false
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	// Mojang official mappings: the source code already uses Mojang names
