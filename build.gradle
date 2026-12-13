@@ -22,19 +22,19 @@ loom {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	// Mojang official mappings: the source code already uses Mojang names
+	// Mojang official mappings: the source code uses Mojang names
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
-// The 5 disc textures are stored as base64 text (texture-data/*.png.b64) and decoded at build time.
-// They override the original Throwing Discs textures with the same names.
+// The 5 disc textures are stored as base64 text (texture-data/*.png.b64) and decoded at build time
+// into assets/throwing_discs_abilities/textures/item/<name>.png
 def generatedTextures = layout.buildDirectory.dir("generated/textures")
 
 tasks.register("decodeTextures") {
 	def srcDir = file("texture-data")
-	def outDir = generatedTextures.get().dir("assets/throwing_discs/textures/item").asFile
+	def outDir = generatedTextures.get().dir("assets/throwing_discs_abilities/textures/item").asFile
 	inputs.dir(srcDir)
 	outputs.dir(generatedTextures)
 	doLast {
